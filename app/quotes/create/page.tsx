@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useStore } from "@/lib/store";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -18,6 +18,14 @@ const labelSt: React.CSSProperties = {
 };
 
 export default function CreateQuotePage() {
+  return (
+    <Suspense fallback={<div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 400, flexDirection: "column", gap: 12, color: "#8b93a8" }}><div style={{ fontSize: 36 }}>🥔</div><div style={{ fontSize: 13.5 }}>Loading…</div></div>}>
+      <CreateQuoteInner />
+    </Suspense>
+  );
+}
+
+function CreateQuoteInner() {
   const { customers, loading, addQuote } = useStore();
   const router = useRouter();
   const searchParams = useSearchParams();
